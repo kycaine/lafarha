@@ -160,6 +160,7 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
   const [genericData, setGenericData] = useState<Record<string, Record<string, string>>>({});
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
 
 
   // ─── Deep Linking / URL Query Initialization ──────────────────────────────
@@ -324,6 +325,8 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
   /** Step 2: Dari modal — kirim order, buka tab quote + redirect WA admin */
   const doSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
 
     let counterWa = "";
@@ -339,6 +342,7 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
 
     if (!counterWa) {
       showAlert({ title: "Maaf", message: "Service sedang maintain.", type: "error" });
+      submittingRef.current = false;
       setLoading(false);
       return;
     }
@@ -403,10 +407,12 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
         setFormData({ pax: "", manifestFileName: "", notes: "" });
         setSelectedServices([]);
       } else {
+        submittingRef.current = false;
         showAlert({ title: "Gagal", message: "Gagal mengirim pesanan: " + res.error, type: "error" });
       }
     } catch (err) {
       console.error(err);
+      submittingRef.current = false;
       showAlert({ title: "Error", message: "Terjadi kesalahan. Silakan coba lagi.", type: "error" });
     } finally {
       setLoading(false);

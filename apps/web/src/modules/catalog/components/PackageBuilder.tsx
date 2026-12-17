@@ -59,6 +59,7 @@ export function PackageBuilder() {
   const [genericData, setGenericData] = useState<Record<string, Record<string, string>>>({});
   
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
 
   const toggleService = (id: string) => {
     setSelectedServices(prev => prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]);
@@ -112,6 +113,8 @@ export function PackageBuilder() {
 
   const doSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
 
     let counterWa = "";
@@ -188,10 +191,12 @@ export function PackageBuilder() {
         setFormData({ pax: "", manifestFileName: "", notes: "" });
         setSelectedServices([]);
       } else {
+        submittingRef.current = false;
         showAlert({ title: "Gagal", message: "Gagal mengirim pesanan: " + res.error, type: "error" });
       }
     } catch (err) {
       console.error(err);
+      submittingRef.current = false;
       showAlert({ title: "Error", message: "Terjadi kesalahan. Silakan coba lagi.", type: "error" });
     } finally {
       setLoading(false);
