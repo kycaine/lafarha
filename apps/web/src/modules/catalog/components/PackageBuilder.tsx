@@ -9,7 +9,7 @@ import { createTransaction } from "@/modules/ordering/actions";
 import { fetchApi } from "@/lib/api";
 import { useAlert } from "@/shared/AlertContext";
 import { Building2, Bus, Ticket, User, Users, Plane, CheckCircle2, UploadCloud, Check, Briefcase, Car, MessageCircle, HelpCircle } from "lucide-react";
-import { openWhatsApp } from "@/lib/whatsapp";
+import { OrderFlowSteps } from "@/modules/ordering/components/OrderFlowSteps";
 import { DatePickerNative } from "./UtilsCatalog";
 import { HotelSpecsModuleComponent } from "./modules/HotelSpecsModule";
 import { FlightLogicModuleComponent } from "./modules/FlightLogicModule";
@@ -166,25 +166,7 @@ export function PackageBuilder() {
 
       if (res.success) {
         const txId = res.transactionId;
-        const adminLink = `${typeof window !== 'undefined' ? window.location.origin : ''}/products/${txId}`;
-
-        const waMessage = [
-          `*LAPORAN PAKET UMRAH BARU*`,
-          ``,
-          `• ID Pesanan : ${txId}`,
-          `• Nama       : ${contactForm.name}`,
-          `• Kriteria Paket :`,
-          ...selectedServices.map(id => `  - ${productMap[id].title}`),
-          ``,
-          `lihat transaksi berikut`,
-          adminLink
-        ].join("\n");
-
-        // Buka WhatsApp langsung & arahkan halaman ke status pesanan dengan autoWa safety net
-        if (counterWa) {
-          openWhatsApp(counterWa, waMessage);
-        }
-        window.location.href = `/products/${txId}?autoWa=1`;
+        window.location.href = `/products/${txId}`;
 
         setShowContactModal(false);
         setContactForm({ name: "", whatsapp: "" });
@@ -389,6 +371,8 @@ export function PackageBuilder() {
             </div>
 
             <form onSubmit={doSubmitOrder} className="px-6 py-6 space-y-5">
+              <OrderFlowSteps activeStep={2} compact />
+
               <div className="space-y-2">
                 <Label htmlFor="modal-name">Nama Lengkap</Label>
                 <div className="relative">
@@ -405,14 +389,19 @@ export function PackageBuilder() {
                 </div>
               </div>
 
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="h-5 w-5" />
-                {loading ? "Mengirim..." : "Kirim & Buka WhatsApp Admin"}
-              </Button>
+              <div className="space-y-2">
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold flex items-center justify-center gap-2"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  {loading ? "Menyimpan Pesanan..." : "Buat Pesanan & Lanjut ke WhatsApp"}
+                </Button>
+                <p className="text-[11px] text-center text-slate-500">
+                  Setelah ini Anda akan diarahkan untuk mengirim rincian pesanan ke WhatsApp Admin.
+                </p>
+              </div>
             </form>
           </div>
         </div>

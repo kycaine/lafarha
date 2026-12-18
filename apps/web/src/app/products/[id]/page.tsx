@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useMemo, Suspense, useRef } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, useMemo, Suspense } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { OrderFlowSteps } from "@/modules/ordering/components/OrderFlowSteps";
 import {
   getTransactionById,
   updateTransactionContact,
@@ -211,7 +212,6 @@ function getCategoryIcon(category?: string, title?: string) {
 
 function UnifiedTransactionPage() {
   const params = useParams();
-  const searchParams = useSearchParams();
   const router = useRouter();
   const id = params.id as string;
 
@@ -222,7 +222,6 @@ function UnifiedTransactionPage() {
   const [counterWa, setCounterWa] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const autoWaTriggeredRef = useRef(false);
 
   // Counter State
   const [waInput, setWaInput] = useState("");
@@ -259,18 +258,8 @@ function UnifiedTransactionPage() {
         setCounterWa(apiWa);
       }
       setLoading(false);
-
-      // Jika checkout mengarahkan ke sini dengan autoWa=1, picu WhatsApp
-      if (searchParams.get("autoWa") === "1" && !autoWaTriggeredRef.current && apiWa) {
-        autoWaTriggeredRef.current = true;
-        const msg = buildCustomerPendingWaMessage(txData);
-        openWhatsApp(apiWa, msg);
-        if (typeof window !== "undefined") {
-          window.history.replaceState({}, "", `/products/${id}`);
-        }
-      }
     });
-  }, [id, searchParams, isCounter]);
+  }, [id, isCounter]);
 
   // Pre-parse specs
   const parsedItems = useMemo(
@@ -940,7 +929,21 @@ function UnifiedTransactionPage() {
           </div>
 
           {/* Status Card Utama / Banner */}
+          {(() => {
+            const needsCustomerWa = status === "PENDING" && !tx.client_whatsapp;
+            const displayTitle = needsCustomerWa
+              ? "Pesanan Tersimpan — 1 Langkah Lagi!"
+              : cfg.label;
+            const displayDesc = needsCustomerWa
+              ? "Klik tombol di bawah untuk membuka WhatsApp, lalu tekan tombol KIRIM (Send) agar tim kami menerima pesanan dan nomor WhatsApp Anda untuk menghitung harga."
+              : cfg.desc;
+
+            return (
           <div className={`rounded-3xl border p-6 md:p-8 text-center space-y-6 ${cfg.bg} ${cfg.border} shadow-sm`}>
+            {(status === "PENDING" || status === "QUOTED") && (
+              <OrderFlowSteps activeStep={needsCustomerWa ? 2 : 3} />
+            )}
+
             <div
               className={`mx-auto w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center bg-white dark:bg-slate-900 shadow-sm border ${cfg.border}`}
             >
@@ -949,11 +952,11 @@ function UnifiedTransactionPage() {
 
             <div className="space-y-1">
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Status Pesanan</p>
-              <h1 className={`text-2xl md:text-3xl font-extrabold ${cfg.color}`}>{cfg.label}</h1>
+              <h1 className={`text-2xl md:text-3xl font-extrabold ${cfg.color}`}>{displayTitle}</h1>
             </div>
 
             <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed max-w-lg mx-auto">
-              {cfg.desc}
+              {displayDesc}
             </p>
 
             {/* Total Penawaran & Expiry Jika QUOTED atau CLOSED */}
@@ -972,26 +975,31 @@ function UnifiedTransactionPage() {
               </div>
             )}
 
-            {/* CTA untuk PENDING (Kirim laporan ke WA Admin) */}
+            {/* CTA untuk PENDING (Kirim pesanan ke WA Admin) */}
             {status === "PENDING" && (
               <div className="pt-2 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => {
+                <a
+                  href={counterWa ? getWhatsAppFallbackUrl(counterWa, buildCustomerPendingWaMessage()) : "#"}
+                  onClick={(e) => {
                     if (!counterWa) {
+                      e.preventDefault();
                       alert("Service sedang maintain (Nomor Counter tidak tersedia).");
                       return;
                     }
-                    openWhatsApp(counterWa, buildCustomerPendingWaMessage());
+                    handleWhatsAppClick(counterWa, buildCustomerPendingWaMessage())(e);
                   }}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 hover:shadow-lg hover:shadow-emerald-600/20 text-white font-bold text-sm transition-all w-full sm:w-auto"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  Kirim Laporan ke WhatsApp Admin
-                </button>
-                <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
-                  WhatsApp tidak terbuka otomatis? Ketuk tombol di atas untuk mengirimkan rincian pesanan ke admin kami.
-                </p>
+                  {needsCustomerWa ? "Kirim Pesanan ke WhatsApp Admin" : "Hubungi Admin via WhatsApp"}
+                </a>
+                {needsCustomerWa && (
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+                    Pesan sudah terisi otomatis — Anda tinggal tekan tombol <strong>Kirim (➤)</strong> di aplikasi WhatsApp.
+                  </p>
+                )}
               </div>
             )}
 
@@ -1018,6 +1026,8 @@ function UnifiedTransactionPage() {
               </div>
             )}
           </div>
+            );
+          })()}
 
           {/* ── RINCIAN LENGKAP LAYANAN YANG DIPESAN (CUSTOMER VIEW) ── */}
           {parsedItems && parsedItems.length > 0 && (
