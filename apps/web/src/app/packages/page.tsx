@@ -45,7 +45,15 @@ export default function PackagesPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 w-full mx-auto">
             {packagesData.readyPackages.map((pkg: any) => {
-              const theme = pkg.theme === 'amber' ? {
+              const theme = pkg.isOnTrip ? {
+                border: "border-slate-300 dark:border-slate-700",
+                hoverBorder: "",
+                shadow: "",
+                textPrimary: "text-slate-400 dark:text-slate-500",
+                textCheck: "text-slate-400 dark:text-slate-500",
+                bgButton: "bg-slate-300 dark:bg-slate-800",
+                hoverBgButton: "",
+              } : pkg.theme === 'amber' ? {
                 border: "border-amber-500",
                 hoverBorder: "hover:border-amber-500",
                 shadow: "hover:shadow-amber-500/20",
@@ -63,14 +71,15 @@ export default function PackagesPage() {
                 hoverBgButton: "hover:bg-emerald-700",
               };
 
-              const iconTheme = pkg.iconColor === 'amber' ? "bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"
+              const iconTheme = pkg.isOnTrip ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500"
+                : pkg.iconColor === 'amber' ? "bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400"
                 : pkg.iconColor === 'orange' ? "bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400"
-                : pkg.iconColor === 'red' ? "bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400"
-                : "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400";
+                  : pkg.iconColor === 'red' ? "bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400"
+                    : "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400";
 
               return (
-                <div key={pkg.id} className={`bg-white dark:bg-black/40 border-2 ${theme.border} rounded-3xl p-6 flex flex-col ${theme.shadow} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden`}>
-                  {pkg.isFavorite && (
+                <div key={pkg.id} className={`bg-white dark:bg-black/40 border-2 ${theme.border} rounded-3xl p-6 flex flex-col ${pkg.isOnTrip ? 'opacity-60 grayscale cursor-not-allowed select-none' : `${theme.shadow} hover:shadow-xl hover:-translate-y-1`} transition-all duration-300 relative overflow-hidden`}>
+                  {pkg.isFavorite && !pkg.isOnTrip && (
                     <div className="absolute top-4 right-4 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider z-10 shadow-sm">
                       TERFAVORIT
                     </div>
@@ -107,18 +116,39 @@ export default function PackagesPage() {
                     ))}
                   </ul>
                   <div className="flex flex-col gap-2 mt-auto relative z-10">
-                    <a
-                      href={getWhatsAppFallbackUrl("6281234567890", `Halo FARHA, saya tertarik dengan ${pkg.name} seharga ${pkg.priceString}.`)}
-                      onClick={handleWhatsAppClick("6281234567890", `Halo FARHA, saya tertarik dengan ${pkg.name} seharga ${pkg.priceString}.`)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`w-full py-3 rounded-xl ${theme.bgButton} ${theme.hoverBgButton} text-white font-bold text-sm text-center transition-colors shadow-md hover:shadow-lg`}
-                    >
-                      Pilih Paket
-                    </a>
-                    <Link href={`/packages/${pkg.id}`} className={`block w-full py-3 rounded-xl border-2 border-slate-200 dark:border-slate-800 ${theme.hoverBorder} text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition-colors`}>
-                      Detail Paket
-                    </Link>
+                    {pkg.isOnTrip ? (
+                      <>
+                        <button
+                          type="button"
+                          disabled
+                          className="w-full py-3 rounded-xl bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-bold text-sm text-center cursor-not-allowed"
+                        >
+                          On Trip
+                        </button>
+                        <button
+                          type="button"
+                          disabled
+                          className="block w-full py-3 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-bold text-sm text-center cursor-not-allowed"
+                        >
+                          Detail Paket
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <a
+                          href={getWhatsAppFallbackUrl("6281234567890", `Halo FARHA, saya tertarik dengan ${pkg.name} seharga ${pkg.priceString}.`)}
+                          onClick={handleWhatsAppClick("6281234567890", `Halo FARHA, saya tertarik dengan ${pkg.name} seharga ${pkg.priceString}.`)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`w-full py-3 rounded-xl ${theme.bgButton} ${theme.hoverBgButton} text-white font-bold text-sm text-center transition-colors shadow-md hover:shadow-lg`}
+                        >
+                          Pilih Paket
+                        </a>
+                        <Link href={`/packages/${pkg.id}`} className={`block w-full py-3 rounded-xl border-2 border-slate-200 dark:border-slate-800 ${theme.hoverBorder} text-slate-700 dark:text-slate-300 font-bold text-sm text-center transition-colors`}>
+                          Detail Paket
+                        </Link>
+                      </>
+                    )}
                   </div>
                 </div>
               );

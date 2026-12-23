@@ -151,37 +151,31 @@
   ],
   "readyPackages": [
     {
-      "id": "ramadhan",
+      "id": "ramadhan2027",
       "name": "Paket Ramadhan 2027",
-      "desc": "Berangkat 23 Februari",
-      "priceString": "Rp 39.000.000",
+      "desc": "Program 16 hari, keberangkatan 21 Februari",
+      "priceString": "Rp 47.500.000",
       "features": [
         "Siskopatuh",
         "Hendling Saudi",
         "Visa & Transfortasi",
-        "Hotel Madinah & Mekkah",
-        "City Tour Cina"
+        "Hotel Madinah & Mekkah"
       ],
       "includes": [
-        "Handling Saudi",
-        "Handling Jakarta",
-        "Visa Umrah",
-        "Transportasi full trip (3 trip)",
-        "Hotel Madinah 5 malam (Kayan Internasional 200m, 15-20 Ramadhan)",
-        "Hotel Mekkah 11 malam (Al Kiswah Tower 900m, 20 Ramadhan - 1 Syawwal)",
-        "Bus Antar jemput Hotel - Masjidil Haram",
+        "Tiket Pesawat Saudia Airlines PP",
+        "Hotel Mekkah 10 Malam (Nawazi Towers Ajyad)",
+        "Hotel Madinah 4 Malam (Hotel Jawharat Raseed)",
         "Makan Sahur dan Makan Malam (2x Sehari)",
-        "Tiket Pesawat Transit Pulang Pergi (Hainan Airlines)",
-        "Hotel Cina 1 malam",
-        "City Tour Cina Haiko",
+        "Bus Antar jemput Hotel - Masjidil Haram",
+        "Muthawif & Tour Leader",
+        "Visa, Transportasi dan Handling (Jakarta - Arab Saudi)",
         "Tasreh Raudhah",
         "Air Zam-Zam 5 liter",
-        "Muthawif & Tour Leader"
+        "Perlengkapan"
       ],
       "excludes": [
         "Hotel Domestik",
         "Tiket Pesawat Domestik",
-        "Perlengkapan",
         "Paspor",
         "Vaksin"
       ],
@@ -193,6 +187,7 @@
       "id": "turkey2026",
       "name": "Paket Desember 2026: Umrah + Turkey",
       "desc": "Program 14 Hari",
+      "isOnTrip": true,
       "priceString": "Rp 36.800.000",
       "features": [
         "Paket Standard",

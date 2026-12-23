@@ -11,6 +11,7 @@ import { useAlert } from "@/shared/AlertContext";
 import { Building2, Bus, Ticket, User, Phone, Plane, CheckCircle2, UploadCloud, Users, Check, Briefcase, Car, CalendarDays, MapPin, HelpCircle, X, MessageCircle, Search, ChevronDown, ChevronUp, MoonStar } from "lucide-react";
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas-pro";
+import { openWhatsApp } from "@/lib/whatsapp";
 import { OrderFlowSteps } from "@/modules/ordering/components/OrderFlowSteps";
 
 const ICON_MAP: Record<string, any> = {
@@ -380,7 +381,28 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
 
       if (res.success) {
         const txId = res.transactionId;
-        window.location.href = `/products/${txId}`;
+        const adminLink = `${typeof window !== 'undefined' ? window.location.origin : ''}/products/${txId}`;
+
+        // Bangun pesan WA untuk admin (Laporan)
+        const waMessage = [
+          `*LAPORAN PESANAN BARU MASUK*`,
+          ``,
+          `• ID Pesanan : ${txId}`,
+          `• Nama       : ${contactForm.name}`,
+          `• Layanan    : ${selectedServices.join(", ")}`,
+          ``,
+          `lihat transaksi berikut`,
+          adminLink
+        ].join("\n");
+
+        if (counterWa) {
+          openWhatsApp(counterWa, waMessage);
+        }
+
+        // Beri jeda singkat agar trigger buka aplikasi WhatsApp di HP tidak tertimpa redirect halaman
+        setTimeout(() => {
+          window.location.href = `/products/${txId}`;
+        }, 500);
 
         // Reset semua state
         setShowContactModal(false);
@@ -782,14 +804,14 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
               </div>
 
               <div className="space-y-2">
-                <Button
+                <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold flex items-center justify-center gap-2"
+                  className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 disabled:opacity-50 disabled:pointer-events-none text-white font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
                 >
                   <MessageCircle className="h-5 w-5" />
                   {loading ? "Menyimpan Pesanan..." : "Buat Pesanan & Lanjut ke WhatsApp"}
-                </Button>
+                </button>
                 <p className="text-[11px] text-center text-slate-500">
                   Setelah ini Anda akan diarahkan untuk mengirim rincian pesanan ke WhatsApp Admin.
                 </p>
@@ -824,11 +846,24 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
                 <div className="pdf-logo hidden flex-col border-b border-slate-300 pb-6 mb-6">
                   <div className="flex items-start justify-between">
                     <div className="flex flex-col">
-                      <img src="/farha-logo-full.svg" alt="Farha Logo" className="h-12 w-auto object-contain object-left mb-3" />
-                      <p className="text-emerald-800 font-bold text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
+                      <div className="flex items-center gap-3.5 mb-3">
+                        <img src="/farha-logo-only.svg" alt="LAFARHA Logo" className="w-14 h-14 object-contain" />
+                        <div className="leading-tight">
+                          <span
+                            className="font-bold tracking-wide block text-2xl text-slate-900"
+                            style={{ fontFamily: 'var(--font-cinzel), serif' }}
+                          >
+                            LAFARHA
+                          </span>
+                          <span className="font-medium tracking-[0.2em] uppercase block text-xs text-[#C9A84C]">
+                            Umrah Services
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-[#0f2942] font-normal text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
                     </div>
                     <div className="text-right text-xs text-slate-600 space-y-1">
-                      <p className="font-bold text-slate-800 text-sm">LA FARHA</p>
+                      <p className="font-bold text-slate-800 text-sm" style={{ fontFamily: 'var(--font-cinzel), serif' }}>PT LAFARHA GRUP INDONESIA</p>
                       <p>{fullAddress}</p>
                       <p>Telp: {phoneDisplay}</p>
                       <p>Email: {emailDisplay} | Web: www.lafarha.id</p>
@@ -1024,11 +1059,24 @@ export function ProductCatalog({ initialProducts = [] }: { initialProducts?: any
                 <div className="pdf-logo hidden flex-col border-b border-slate-300 pb-6 mb-6">
                   <div className="flex items-start justify-between">
                     <div className="flex flex-col">
-                      <img src="/farha-logo-full.svg" alt="Farha Logo" className="h-12 w-auto object-contain object-left mb-3" />
-                      <p className="text-emerald-800 font-bold text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
+                      <div className="flex items-center gap-3.5 mb-3">
+                        <img src="/farha-logo-only.svg" alt="LAFARHA Logo" className="w-14 h-14 object-contain" />
+                        <div className="leading-tight">
+                          <span
+                            className="font-bold tracking-wide block text-2xl text-slate-900"
+                            style={{ fontFamily: 'var(--font-cinzel), serif' }}
+                          >
+                            LAFARHA
+                          </span>
+                          <span className="font-medium tracking-[0.2em] uppercase block text-xs text-[#C9A84C]">
+                            Umrah Services
+                          </span>
+                        </div>
+                      </div>
+                      <p className="text-[#0f2942] font-normal text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
                     </div>
                     <div className="text-right text-xs text-slate-600 space-y-1">
-                      <p className="font-bold text-slate-800 text-sm">LA FARHA</p>
+                      <p className="font-bold text-slate-800 text-sm" style={{ fontFamily: 'var(--font-cinzel), serif' }}>PT LAFARHA GRUP INDONESIA</p>
                       <p>{fullAddress}</p>
                       <p>Telp: {phoneDisplay}</p>
                       <p>Email: {emailDisplay} | Web: www.lafarha.id</p>

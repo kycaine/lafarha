@@ -605,7 +605,7 @@ export default function BannerSection() {
                     transition: "color 600ms cubic-bezier(0.4,0,0.2,1), font-size 600ms cubic-bezier(0.4,0,0.2,1)",
                   }}
                 >
-                  FARHA
+                  LAFARHA
                 </span>
                 <span
                   className="font-medium tracking-[0.2em] uppercase block"

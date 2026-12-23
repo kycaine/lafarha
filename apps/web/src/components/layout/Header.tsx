@@ -24,7 +24,7 @@ export default function Header() {
               className="font-bold tracking-wide block text-[15px] text-slate-900 dark:text-white"
               style={{ fontFamily: 'var(--font-cinzel), serif' }}
             >
-              FARHA
+              LAFARHA
             </span>
             <span className="font-medium tracking-[0.2em] uppercase block text-[10px] text-[#C9A84C]">
               Umrah Services
