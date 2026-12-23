@@ -6,7 +6,7 @@ import Link from "next/link";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, ArrowLeft, Download, MessageCircle } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowLeft, Download } from "lucide-react";
 import packagesData from "@/contents/packages/packages.json";
 import { fetchApi } from "@/lib/api";
 import { jsPDF } from "jspdf";
@@ -201,7 +201,7 @@ export default function PackageDetailPage() {
 
         <div
           id="package-pdf-card"
-          className="bg-white dark:bg-[#111] border border-slate-200 dark:border-slate-800 rounded-3xl p-8 md:p-12 shadow-xl"
+          className="bg-white dark:bg-[#111] border border-slate-200 dark:border-slate-800 rounded-3xl p-8 md:p-12 shadow-xl flex flex-col"
         >
           {/* PDF Header - Hidden in UI, visible in PDF */}
           <div className="pdf-logo hidden flex-col border-b border-slate-300 pb-6 mb-6">
@@ -227,7 +227,7 @@ export default function PackageDetailPage() {
                 <p className="font-bold text-slate-800 text-sm" style={{ fontFamily: 'var(--font-cinzel), serif' }}>PT LAFARHA GRUP INDONESIA</p>
                 <p>{fullAddress}</p>
                 <p>Telp: {phoneDisplay}</p>
-                <p>Email: {emailDisplay} | Web: lafarha.id</p>
+                <p>Email: {emailDisplay} | Website: lafarha.id</p>
               </div>
             </div>
           </div>
@@ -336,33 +336,14 @@ export default function PackageDetailPage() {
                   </table>
                 </div>
               </div>
-
-              {/* PDF-only WhatsApp CTA to balance right column */}
-              <div className="pdf-only hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-left">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-emerald-900 text-sm mb-1">Tertarik dengan paket ini?</p>
-                    <p className="text-xs text-emerald-800/90 leading-relaxed mb-2">
-                      Segera amankan kuota keberangkatan Anda bersama tim kami. Konsultasi gratis & pendaftaran mudah via WhatsApp.
-                    </p>
-                    <p className="text-xs font-bold text-emerald-900">
-                      WhatsApp: {phoneDisplay} • Web: lafarha.id
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
           </div>
 
           {/* PDF Footer Note - Hidden in UI, visible in PDF */}
-          <div className="pdf-only hidden border-t border-slate-200 pt-4 mt-6">
+          <div className="pdf-only hidden border-t border-slate-200 pt-4 mt-auto">
             <div className="flex items-center justify-between text-xs text-slate-500">
               <p>* Syarat & ketentuan berlaku. Harga dan fasilitas dapat berubah sewaktu-waktu sesuai kebijakan maskapai dan hotel.</p>
-              <p className="font-semibold text-emerald-800" style={{ fontFamily: 'var(--font-cinzel), serif' }}>LAFARAHA</p>
             </div>
           </div>
 

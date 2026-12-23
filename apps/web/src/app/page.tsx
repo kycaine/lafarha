@@ -7,14 +7,14 @@ import Footer from "@/components/layout/Footer";
 import RoleNavButtons from "./components/home/RoleNavButtons";
 
 export const metadata: Metadata = {
-  title: "FARHA — Platform B2B Land Arrangement Umrah Indonesia Terpercaya",
+  title: "LAFARHA — Platform B2B Land Arrangement Umrah Indonesia Terpercaya",
   description:
     "Penyedia Land Arrangement (LA) Umrah B2B terlengkap di Indonesia. Booking hotel Makkah & Madinah bintang 3-5, tiket pesawat, visa resmi, bus eksekutif, dan muthawif.",
   alternates: {
     canonical: "https://lafarha.id",
   },
   openGraph: {
-    title: "FARHA — Platform B2B Land Arrangement Umrah Indonesia Terpercaya",
+    title: "LAFARHA — Platform B2B Land Arrangement Umrah Indonesia Terpercaya",
     description:
       "Penyedia Land Arrangement (LA) Umrah B2B terlengkap di Indonesia. Booking hotel Makkah & Madinah bintang 3-5, tiket pesawat, visa resmi, bus eksekutif, dan muthawif.",
     url: "https://lafarha.id",
