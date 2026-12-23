@@ -31,8 +31,8 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://lafarha.id"),
   title: {
-    default: "FARHA — Platform B2B Land Arrangement Umrah Indonesia",
-    template: "%s | LA Farha",
+    default: "LAFARHA — Platform B2B Land Arrangement Umrah Indonesia",
+    template: "%s | LAFARHA",
   },
   description:
     "Platform B2B Land Arrangement (LA) Umrah terpercaya untuk Travel Agent di Indonesia. Solusi terintegrasi untuk booking hotel Makkah & Madinah, tiket penerbangan, visa resmi, bus, dan muthawif.",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     canonical: "https://lafarha.id",
   },
   openGraph: {
-    title: "FARHA — Platform B2B Land Arrangement Umrah Indonesia",
+    title: "LAFARHA — Platform B2B Land Arrangement Umrah Indonesia",
     description:
       "Platform B2B Land Arrangement (LA) Umrah terpercaya untuk Travel Agent di Indonesia. Layanan hotel Makkah & Madinah, tiket penerbangan, visa resmi, bus, dan muthawif.",
     url: "https://lafarha.id",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FARHA — Platform B2B Land Arrangement Umrah Indonesia",
+    title: "LAFARHA — Platform B2B Land Arrangement Umrah Indonesia",
     description:
       "Platform B2B Land Arrangement (LA) Umrah terpercaya untuk Travel Agent di Indonesia. Layanan hotel Makkah & Madinah, tiket penerbangan, visa resmi, bus, dan muthawif.",
     images: ["/farha-logo-full.jpeg"],

@@ -580,7 +580,7 @@ export default function BannerSection() {
                   fontFamily: 'var(--font-cinzel), serif',
                 }}
               >
-                FARHA
+                LAFARHA
               </span>
             </div>
 
@@ -833,7 +833,7 @@ export default function BannerSection() {
             {/* Text */}
             <div className="text-center px-4 max-w-4xl mx-auto flex flex-col gap-1 sm:gap-2 m-0 p-0">
               <h1 className="text-6xl sm:text-7xl md:text-8xl font-black text-white font-heading drop-shadow-xl flex flex-col items-center leading-none">
-                <span style={{ fontFamily: 'var(--font-cinzel), serif' }}>FARHA</span>
+                <span style={{ fontFamily: 'var(--font-cinzel), serif' }}>LAFARHA</span>
                 <span className="text-xl sm:text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#C9A84C] to-[#E5C77A] -mt-1 sm:-mt-2">Land Arrangement Umrah</span>
               </h1>
               <p className="text-xs sm:text-base text-slate-300 max-w-2xl mx-auto font-medium leading-snug sm:leading-relaxed mt-2">

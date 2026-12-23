@@ -75,7 +75,7 @@ export default function Footer() {
           {/* Content Matching Banner */}
           <div className="flex flex-col mb-10">
             <h2 className="text-6xl sm:text-7xl md:text-8xl font-black text-white font-heading drop-shadow-xl flex flex-col items-start leading-none">
-              <span style={{ fontFamily: 'var(--font-cinzel), serif' }}>FARHA</span>
+              <span style={{ fontFamily: 'var(--font-cinzel), serif' }}>LAFARHA</span>
               <span className="text-xl sm:text-2xl md:text-3xl text-[#C9A84C] mt-1 tracking-[0.2em] font-medium uppercase block">
                 Land Arrangement Umrah
               </span>
