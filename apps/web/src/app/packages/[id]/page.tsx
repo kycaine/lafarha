@@ -6,7 +6,7 @@ import Link from "next/link";
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, ArrowLeft, Download, Sparkles } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowLeft, Download, MessageCircle } from "lucide-react";
 import packagesData from "@/contents/packages/packages.json";
 import { fetchApi } from "@/lib/api";
 import { jsPDF } from "jspdf";
@@ -207,11 +207,24 @@ export default function PackageDetailPage() {
           <div className="pdf-logo hidden flex-col border-b border-slate-300 pb-6 mb-6">
             <div className="flex items-start justify-between">
               <div className="flex flex-col">
-                <img src="/farha-logo-full.svg" alt="Farha Logo" className="h-12 w-auto object-contain object-left mb-3" />
-                <p className="text-emerald-800 font-bold text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
+                <div className="flex items-center gap-3.5 mb-3">
+                  <img src="/farha-logo-only.svg" alt="FARHA Logo" className="w-14 h-14 object-contain" />
+                  <div className="leading-tight">
+                    <span
+                      className="font-bold tracking-wide block text-2xl text-slate-900"
+                      style={{ fontFamily: 'var(--font-cinzel), serif' }}
+                    >
+                      LAFARHA
+                    </span>
+                    <span className="font-medium tracking-[0.2em] uppercase block text-xs text-[#C9A84C]">
+                      Umrah Services
+                    </span>
+                  </div>
+                </div>
+                <p className="text-[#0f2942] font-normal text-[15px] tracking-wide">Platform Land Arrangement Umrah</p>
               </div>
               <div className="text-right text-xs text-slate-600 space-y-1">
-                <p className="font-bold text-slate-800 text-sm">LA FARHA</p>
+                <p className="font-bold text-slate-800 text-sm" style={{ fontFamily: 'var(--font-cinzel), serif' }}>PT LAFARHA GRUP INDONESIA</p>
                 <p>{fullAddress}</p>
                 <p>Telp: {phoneDisplay}</p>
                 <p>Email: {emailDisplay} | Web: lafarha.id</p>
@@ -223,7 +236,7 @@ export default function PackageDetailPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b border-slate-100 dark:border-slate-800 pb-8">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-3 border border-emerald-200 dark:border-emerald-800">
-                <Sparkles className="w-3.5 h-3.5" /> Detail Paket Umrah
+                Detail Paket Umrah
               </span>
               <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">{pkg.name}</h1>
               <p className="text-base md:text-lg text-slate-500 dark:text-slate-400">{pkg.desc}</p>
@@ -257,13 +270,13 @@ export default function PackageDetailPage() {
           </div>
 
           {/* Tables Include & Exclude (Side-by-side in 1 page) */}
-          <div className="pdf-grid-layout mb-8 grid md:grid-cols-2 gap-6">
+          <div className="pdf-grid-layout mb-8 grid md:grid-cols-2 gap-6 items-start">
 
             {/* Table Include */}
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative bg-white dark:bg-[#111] h-fit overflow-hidden">
               <div className="bg-emerald-50/80 dark:bg-emerald-950/40 px-5 py-3 border-b border-emerald-100 dark:border-emerald-900/50 flex items-center justify-between">
                 <span className="font-bold text-emerald-800 dark:text-emerald-300 text-sm md:text-base flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Fasilitas Termasuk (Include)
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Fasilitas Termasuk
                 </span>
                 <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-200/60 dark:bg-emerald-800/40 text-emerald-800 dark:text-emerald-300">
                   {leftItems.length} Item
@@ -278,9 +291,7 @@ export default function PackageDetailPage() {
                           {item.name}
                         </td>
                         <td className="py-2.5 px-3 lg:px-4 text-right whitespace-nowrap w-[1%]">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-[10px] md:text-xs font-bold tracking-wide">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> INCLUDE
-                          </span>
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 inline-block" />
                         </td>
                       </tr>
                     ))}
@@ -289,41 +300,59 @@ export default function PackageDetailPage() {
               </div>
             </div>
 
-            {/* Table Exclude */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative bg-white dark:bg-[#111] h-fit overflow-hidden">
-              <div className="bg-red-50/80 dark:bg-red-950/40 px-5 py-3 border-b border-red-100 dark:border-red-900/50 flex items-center justify-between">
-                <span className="font-bold text-red-800 dark:text-red-300 text-sm md:text-base flex items-center gap-2">
-                  <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" /> Fasilitas Belum Termasuk (Exclude)
-                </span>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-200/60 dark:bg-red-800/40 text-red-800 dark:text-red-300">
-                  {rightItems.length} Item
-                </span>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
-                    {rightItems.length > 0 ? (
-                      rightItems.map((item, i) => (
-                        <tr key={`right-${i}`} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors">
-                          <td className="py-2.5 px-4 lg:px-5 text-slate-700 dark:text-slate-300 text-xs md:text-sm font-medium">
-                            {item.name}
-                          </td>
-                          <td className="py-2.5 px-3 lg:px-4 text-right whitespace-nowrap w-[1%]">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-[10px] md:text-xs font-bold tracking-wide">
-                              <XCircle className="w-3.5 h-3.5" /> EXCLUDE
-                            </span>
+            {/* Right Column: Exclude + PDF CTA */}
+            <div className="flex flex-col gap-6">
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative bg-white dark:bg-[#111] h-fit overflow-hidden">
+                <div className="bg-red-50/80 dark:bg-red-950/40 px-5 py-3 border-b border-red-100 dark:border-red-900/50 flex items-center justify-between">
+                  <span className="font-bold text-red-800 dark:text-red-300 text-sm md:text-base flex items-center gap-2">
+                    <XCircle className="w-4 h-4 text-red-600 dark:text-red-400" /> Fasilitas Belum Termasuk
+                  </span>
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-200/60 dark:bg-red-800/40 text-red-800 dark:text-red-300">
+                    {rightItems.length} Item
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/50">
+                      {rightItems.length > 0 ? (
+                        rightItems.map((item, i) => (
+                          <tr key={`right-${i}`} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors">
+                            <td className="py-2.5 px-4 lg:px-5 text-slate-700 dark:text-slate-300 text-xs md:text-sm font-medium">
+                              {item.name}
+                            </td>
+                            <td className="py-2.5 px-3 lg:px-4 text-right whitespace-nowrap w-[1%]">
+                              <XCircle className="w-4 h-4 text-red-500 dark:text-red-400 inline-block" />
+                            </td>
+                          </tr>
+                        ))
+                      ) : (
+                        <tr>
+                          <td colSpan={2} className="py-6 text-center text-slate-400 text-sm italic">
+                            Tidak ada fasilitas yang dikecualikan.
                           </td>
                         </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td colSpan={2} className="py-6 text-center text-slate-400 text-sm italic">
-                          Tidak ada fasilitas yang dikecualikan.
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* PDF-only WhatsApp CTA to balance right column */}
+              <div className="pdf-only hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-left">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-emerald-900 text-sm mb-1">Tertarik dengan paket ini?</p>
+                    <p className="text-xs text-emerald-800/90 leading-relaxed mb-2">
+                      Segera amankan kuota keberangkatan Anda bersama tim kami. Konsultasi gratis & pendaftaran mudah via WhatsApp.
+                    </p>
+                    <p className="text-xs font-bold text-emerald-900">
+                      WhatsApp: {phoneDisplay} • Web: lafarha.id
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -333,7 +362,7 @@ export default function PackageDetailPage() {
           <div className="pdf-only hidden border-t border-slate-200 pt-4 mt-6">
             <div className="flex items-center justify-between text-xs text-slate-500">
               <p>* Syarat & ketentuan berlaku. Harga dan fasilitas dapat berubah sewaktu-waktu sesuai kebijakan maskapai dan hotel.</p>
-              <p className="font-semibold text-emerald-800">LA FARHA</p>
+              <p className="font-semibold text-emerald-800" style={{ fontFamily: 'var(--font-cinzel), serif' }}>LAFARAHA</p>
             </div>
           </div>
 

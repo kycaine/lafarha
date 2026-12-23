@@ -9,6 +9,7 @@ import { createTransaction } from "@/modules/ordering/actions";
 import { fetchApi } from "@/lib/api";
 import { useAlert } from "@/shared/AlertContext";
 import { Building2, Bus, Ticket, User, Users, Plane, CheckCircle2, UploadCloud, Check, Briefcase, Car, MessageCircle, HelpCircle } from "lucide-react";
+import { openWhatsApp } from "@/lib/whatsapp";
 import { OrderFlowSteps } from "@/modules/ordering/components/OrderFlowSteps";
 import { DatePickerNative } from "./UtilsCatalog";
 import { HotelSpecsModuleComponent } from "./modules/HotelSpecsModule";
@@ -128,6 +129,7 @@ export function PackageBuilder() {
 
     if (!counterWa) {
       showAlert({ title: "Maaf", message: "Service sedang maintain.", type: "error" });
+      submittingRef.current = false;
       setLoading(false);
       return;
     }
@@ -166,7 +168,28 @@ export function PackageBuilder() {
 
       if (res.success) {
         const txId = res.transactionId;
-        window.location.href = `/products/${txId}`;
+        const adminLink = `${typeof window !== 'undefined' ? window.location.origin : ''}/products/${txId}`;
+
+        const waMessage = [
+          `*LAPORAN PAKET UMRAH BARU*`,
+          ``,
+          `• ID Pesanan : ${txId}`,
+          `• Nama       : ${contactForm.name}`,
+          `• Kriteria Paket :`,
+          ...selectedServices.map(id => `  - ${productMap[id].title}`),
+          ``,
+          `lihat transaksi berikut`,
+          adminLink
+        ].join("\n");
+
+        if (counterWa) {
+          openWhatsApp(counterWa, waMessage);
+        }
+
+        // Beri jeda singkat agar trigger buka aplikasi WhatsApp di HP tidak tertimpa redirect halaman
+        setTimeout(() => {
+          window.location.href = `/products/${txId}`;
+        }, 500);
 
         setShowContactModal(false);
         setContactForm({ name: "", whatsapp: "" });
@@ -390,14 +413,14 @@ export function PackageBuilder() {
               </div>
 
               <div className="space-y-2">
-                <Button
+                <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-bold flex items-center justify-center gap-2"
+                  className="w-full h-12 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 disabled:opacity-50 disabled:pointer-events-none text-white font-bold flex items-center justify-center gap-2 cursor-pointer transition-all"
                 >
                   <MessageCircle className="h-5 w-5" />
                   {loading ? "Menyimpan Pesanan..." : "Buat Pesanan & Lanjut ke WhatsApp"}
-                </Button>
+                </button>
                 <p className="text-[11px] text-center text-slate-500">
                   Setelah ini Anda akan diarahkan untuk mengirim rincian pesanan ke WhatsApp Admin.
                 </p>
